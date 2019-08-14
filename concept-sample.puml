@@ -54,6 +54,8 @@ class EmployeeEntity {
 EmployeeEntity -down- EmployeeRead
 EmployeeEntity -down- EmployeeWrite
 
+EmployeeRead -up- CompanyRead
+
 EmployeeEntity -up- CompanyEntity
 
 @enduml
