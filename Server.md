@@ -1,4 +1,3 @@
-# Server
 The main classes and helpers are explained below
 
 ## AbstractCrudController
