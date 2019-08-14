@@ -1,0 +1,59 @@
+@startuml
+
+class CompanyRead {
+    + String id
+    + LocalDateTime created
+    + String name
+    + String email
+    + String url
+}
+note left: with given id and creation date for example
+
+class CompanyWrite {
+    + String name
+    + String email
+    + String url
+}
+note right: email with validation annotations\nfor example @NotNull @Email
+
+class CompanyEntity {
+    + String id
+    + String name
+    + String email
+    + String url
+}
+note right: @Id annotations + collection namings etc
+
+CompanyEntity -down- CompanyWrite
+CompanyEntity -down- CompanyRead
+
+class EmployeeWrite {
+    + String firstName
+    + String lastName
+    + String email
+}
+note right: company linking comes from url path
+
+class EmployeeRead {
+    + String id
+    + String firstName
+    + String lastName
+    + String email
+    + CompanyRead company
+}
+note left: relations could be resolved like company
+
+class EmployeeEntity {
+    + String id
+    + String firstName
+    + String lastName
+    + String email
+    + DBRef company
+}
+
+EmployeeEntity -down- EmployeeRead
+EmployeeEntity -down- EmployeeWrite
+
+EmployeeEntity -up- CompanyEntity
+
+@enduml
